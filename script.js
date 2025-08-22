@@ -84,34 +84,26 @@ class ProvisionStore {
     return "Product Added Successfully";
   }
 
-  // Edit product name by its ID
-  editProductName(id, productName) {
+  // Edit product's properties except Stock Status and ID
+  editProductProperties(id, updates) {
     let product = this.products.filter((product) => product.id === id)[0];
     if (!product) {
       throw new Error("Product not found");
+    } else {
+      this.products = this.products.map((product) => {
+        if (product.id === id) {
+          return Object.keys(updates).reduce((acc, key) => {
+            if (key in acc && !["id", "stockStatus"].includes(key)) {
+              acc[key] = updates[key];
+            }
+            return acc;
+          }, product);
+        }
+        return product;
+      });
+
+      return "Product Properties Updated Successfully";
     }
-
-    product = { ...product, productName: productName };
-    this.products = [
-      ...this.products.filter((product) => product.id !== id),
-      product,
-    ];
-    return "Product Name Updated Successfully";
-  }
-
-  // Edit product cost by its ID
-  editProductCost(id, cost) {
-    let product = this.products.filter((product) => product.id === id)[0];
-    if (!product) {
-      throw new Error("Product not found");
-    }
-
-    product = { ...product, cost: cost };
-    this.products = [
-      ...this.products.filter((product) => product.id !== id),
-      product,
-    ];
-    return "Product Cost Updated Successfully";
   }
 
   // Edit product stock status by its ID
@@ -155,6 +147,14 @@ const austineStore = new ProvisionStore(
 // console.log(austineStore.addProduct("Bread", 700, "in-stock"));
 // console.log(austineStore.editProductName("11111", "Beans"));
 // console.log(austineStore.editProductCost("11111", 8000));
+// console.log(
+//   austineStore.editProductProperties("11111", {
+//     productName: "Laptop",
+//     cost: 600000,
+//     stockStatus: "test",
+//     id: "test",
+//   })
+// );
 // console.log(austineStore.editProductStockStatus("11111", "low-stock"));
 // console.log(austineStore.deleteProduct("11111"));
 // console.log(austineStore.viewProducts());
