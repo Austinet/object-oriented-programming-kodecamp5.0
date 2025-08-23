@@ -15,13 +15,6 @@ class ProvisionStore {
       createdAt: new Date(),
     },
     {
-      id: this.generateRandomID(),
-      productName: "Fanta",
-      cost: 250,
-      stockStatus: this.validateStockStatus("low-stock"),
-      createdAt: new Date(),
-    },
-    {
       id: "11111",
       productName: "Tester",
       cost: 300,
@@ -63,7 +56,7 @@ class ProvisionStore {
 
   // View a product by its ID
   viewProduct(id) {
-    const product = this.products.filter((product) => product.id === id)[0];
+    const product = this.products.find((product) => product.id === id);
     if (!product) {
       throw new Error("Product not found");
     } else {
@@ -81,12 +74,12 @@ class ProvisionStore {
       createdAt: new Date(),
     };
     this.products = [...this.products, newProduct];
-    return "Product Added Successfully";
+    return `${newProduct.productName} Added Successfully`;
   }
 
   // Edit product's properties except Stock Status and ID
   editProductProperties(id, updates) {
-    let product = this.products.filter((product) => product.id === id)[0];
+    let product = this.products.find((product) => product.id === id);
     if (!product) {
       throw new Error("Product not found");
     } else {
@@ -102,13 +95,13 @@ class ProvisionStore {
         return product;
       });
 
-      return "Product Properties Updated Successfully";
+      return `${product.productName} Properties Updated Successfully`;
     }
   }
 
   // Edit product stock status by its ID
   editProductStockStatus(id, stockStatus) {
-    let product = this.products.filter((product) => product.id === id)[0];
+    let product = this.products.find((product) => product.id === id);
     if (!product) {
       throw new Error("Product not found");
     }
@@ -121,12 +114,12 @@ class ProvisionStore {
       ...this.products.filter((product) => product.id !== id),
       product,
     ];
-    return "Product Stock Status Updated Successfully";
+    return `${product.productName} Stock Status Updated Successfully`;
   }
 
   // Delete product by its ID
   deleteProduct(id) {
-    let product = this.products.filter((product) => product.id === id)[0];
+    let product = this.products.find((product) => product.id === id);
     if (!product) {
       throw new Error("Product not found");
     }
@@ -145,8 +138,6 @@ const austineStore = new ProvisionStore(
 // console.log(austineStore.viewProducts());
 // console.log(austineStore.viewProduct("11111"));
 // console.log(austineStore.addProduct("Bread", 700, "in-stock"));
-// console.log(austineStore.editProductName("11111", "Beans"));
-// console.log(austineStore.editProductCost("11111", 8000));
 // console.log(
 //   austineStore.editProductProperties("11111", {
 //     productName: "Laptop",
